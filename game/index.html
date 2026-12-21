@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Study — Escape Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header>
+    <div>
+      <h1>The Clockmaker's Study</h1>
+      <p>Three locks. One door. The clock stopped a while ago.</p>
+    </div>
+    <div id="hud">
+      <span id="timer" title="Time left">8:00</span>
+      <button id="hintBtn" type="button">Hint (-30s)</button>
+      <button id="soundBtn" type="button">Sound: on</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <canvas id="room" width="1280" height="720" aria-label="Escape room. Click objects to examine them."></canvas>
+    <div id="hoverLabel" hidden></div>
+    <div id="overlay" hidden>
+      <div id="panel" role="dialog" aria-modal="true">
+        <h2 id="panelTitle">Lock</h2>
+        <p id="panelText"></p>
+        <div id="panelBody"></div>
+        <button id="panelClose" type="button">Step back (Esc)</button>
+      </div>
+    </div>
+  </section>
+
+  <p id="message" aria-live="polite">You wake up in a locked study. Click around. Start with the clock, maybe.</p>
+
+  <section id="inventoryBar">
+    <span class="invTitle">Inventory</span>
+    <div id="inventory"></div>
+    <span id="locks">Locks: drawer · cabinet · door</span>
+  </section>
+  <p id="keys">Mouse: examine / use &nbsp;·&nbsp; 1-4: pick an item &nbsp;·&nbsp; H: hint &nbsp;·&nbsp; R: restart &nbsp;·&nbsp; Esc: close</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
